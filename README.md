@@ -1,7 +1,7 @@
 # RadioProc — Broadcast Processor per Web Radio (Windows)
 
 Evoluzione dell'MVP `web_radio_processor.py` in una vera applicazione Windows (`RadioProcessor.exe`),
-pensata per la catena **RadioDJ → RadioProc → Sound Empire Caster → Icecast/Shoutcast**.
+pensata per la catena **RadioPlayout → RadioProcessor → Caster → Icecast/Shoutcast**.
 
 ## Catena di processing
 
