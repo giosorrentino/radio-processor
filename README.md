@@ -1,7 +1,7 @@
 # RadioProc — Broadcast Processor per Web Radio (Windows)
 
 Evoluzione dell'MVP `web_radio_processor.py` in una vera applicazione Windows (`RadioProcessor.exe`),
-pensata per la catena **RadioDJ → RadioProc → Sound Empire Caster → Icecast/Shoutcast**.
+pensata per la catena **Playout Regia → RadioProc → Caster → Icecast/Shoutcast**.
 
 ## Catena di processing
 
@@ -22,16 +22,16 @@ Differenze rispetto all'MVP: il DSP è vettorizzato (scipy `sosfilt`, niente loo
 il vecchio "denoise" FFT senza overlap-add è stato rimosso perché generava artefatti a blocchi —
 il gate-freeze di AGC e bande evita già il pompaggio del rumore.
 
-## Routing RadioDJ → RadioProc → SECaster
+## Routing Playout Regia → RadioProc → Caster
 
 Servono **due cavi audio virtuali distinti** (es. *VB-Audio Virtual Cable A+B* oppure VoiceMeeter):
 
 | Software            | Impostazione                                    | Dispositivo            |
 |---------------------|-------------------------------------------------|------------------------|
-| RadioDJ             | Options → Sound Card → Main/Cart/Assisted out   | `CABLE-A Input`        |
+| Playout Regia       | Options → Sound Card → Main/Cart/Assisted out   | `CABLE-A Input`        |
 | RadioProc           | Ingresso                                        | `CABLE-A Output`       |
 | RadioProc           | Uscita                                          | `CABLE-B Input`        |
-| Sound Empire Caster | Dispositivo di cattura                          | `CABLE-B Output`       |
+| Caster              | Dispositivo di cattura                          | `CABLE-B Output`       |
 | RadioProc (opz.)    | Monitor regia                                   | cuffie / casse         |
 
 - Host API consigliata: **Windows WASAPI**; tutti i dispositivi a **48000 Hz** (Pannello audio → Avanzate).
